@@ -1,5 +1,5 @@
 name: Build EXE
-on: [push]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: windows-latest
@@ -18,7 +18,7 @@ jobs:
 
     - name: Build EXE with PyInstaller
       run: |
-        pyinstaller --onefile --noconsole --add-data "ball.png;." --add-data "player*.png;." newfile.py
+        pyinstaller --onefile --noconsole --add-data "*.png;." newfile.py
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
